@@ -1,23 +1,27 @@
+﻿using Microsoft.EntityFrameworkCore;
+using NZWalks.Api.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer(); // ضروري
+builder.Services.AddSwaggerGen();           // مولد Swagger
+
+builder.Services.AddDbContext<NZWalksDbContext>(options =>
+{
+    options.UseSqlServer(builder.Configuration.GetConnectionString("NZWalks"));
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();    // يولّد /swagger/v1/swagger.json
+    app.UseSwaggerUI();  // يفتح واجهة /swagger  ← هذا السطر كان ناقصًا عندك
 }
 
 app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
