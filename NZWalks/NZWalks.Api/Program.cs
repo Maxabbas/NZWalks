@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using NZWalks.Api.Data;
 using NZWalks.Api.Profiles;
 using NZWalks.Api.Repositories;
@@ -15,7 +16,9 @@ builder.Services.AddDbContext<NZWalksDbContext>(options =>
 });
 
 builder.Services.AddScoped<IRegionRepository,RegionRepository>();
+builder.Services.AddScoped<IWalkRepository, WalkRepository>();
 builder.Services.AddAutoMapper(cfg => cfg.AddProfile<RegionsProfile>());
+//builder.Services.AddAutoMapper(typeof(Program).Assembly);
 
 var app = builder.Build();
 
