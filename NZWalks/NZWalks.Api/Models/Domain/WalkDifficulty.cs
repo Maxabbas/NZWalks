@@ -1,6 +1,6 @@
 ﻿namespace NZWalks.Api.Models.Domain
 {
-    public class WaikDifficulty
+    public class WalkDifficulty
     {
         public Guid Id { get; set; }
 

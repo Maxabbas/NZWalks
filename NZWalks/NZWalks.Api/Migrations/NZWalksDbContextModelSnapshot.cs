@@ -53,21 +53,6 @@ namespace NZWalks.Api.Migrations
                     b.ToTable("Regions");
                 });
 
-            modelBuilder.Entity("NZWalks.Api.Models.Domain.WaikDifficulty", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("WaikDifficulty");
-                });
-
             modelBuilder.Entity("NZWalks.Api.Models.Domain.Walk", b =>
                 {
                     b.Property<Guid>("Id")
@@ -96,6 +81,21 @@ namespace NZWalks.Api.Migrations
                     b.ToTable("Walks");
                 });
 
+            modelBuilder.Entity("NZWalks.Api.Models.Domain.WalkDifficulty", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("WalkDifficulty");
+                });
+
             modelBuilder.Entity("NZWalks.Api.Models.Domain.Walk", b =>
                 {
                     b.HasOne("NZWalks.Api.Models.Domain.Region", "Region")
@@ -104,7 +104,7 @@ namespace NZWalks.Api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("NZWalks.Api.Models.Domain.WaikDifficulty", "WaikDifficulty")
+                    b.HasOne("NZWalks.Api.Models.Domain.WalkDifficulty", "WaikDifficulty")
                         .WithMany()
                         .HasForeignKey("WaikDifficultyId")
                         .OnDelete(DeleteBehavior.Cascade)

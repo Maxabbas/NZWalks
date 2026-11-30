@@ -13,6 +13,6 @@
 
         public Region Region { get; set; }
 
-        public WaikDifficulty WaikDifficulty { get; set; }
+        public WalkDifficulty WaikDifficulty { get; set; }
     }
 }
