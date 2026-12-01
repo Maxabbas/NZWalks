@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using NZWalks.Api.Models.DTO;
 using NZWalks.Api.Repositories;
+using System.Threading.Tasks;
 
 namespace NZWalks.Api.Controllers
 {
@@ -11,11 +12,15 @@ namespace NZWalks.Api.Controllers
     {
         private readonly IWalkRepository _walk;
         private readonly IMapper _mapper;
+        private readonly IRegionRepository _region;
+        private readonly IWalkDifficultyRepository _wallDifficultyRepository;
 
-        public WalksController(IWalkRepository walk, IMapper mapper)
+        public WalksController(IWalkRepository walk, IMapper mapper, IRegionRepository region, IWalkDifficultyRepository wallDifficultyRepository)
         {
             _walk = walk;
             _mapper = mapper;
+            _region = region;
+            _wallDifficultyRepository = wallDifficultyRepository;
         }
 
 
@@ -48,6 +53,10 @@ namespace NZWalks.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> AddWalksAsync(Models.DTO.AddWalkRequst addWalkRequst)
         {
+            if(!(await ValidateAddRegionAsync(addWalkRequst)))
+            {
+                return BadRequest(ModelState);
+            }
             //Requst(DTO) to Domin model
             var walk = new Models.Domain.Walk()
             {
@@ -104,6 +113,10 @@ namespace NZWalks.Api.Controllers
         [Route("{id:guid}")]
         public async Task<IActionResult> UpdateWalksAsync([FromRoute] Guid id, [FromBody] UpdateWalkRequst updateWalkRequst)
         {
+            if(!(await ValidateUpdateWalksAsync(updateWalkRequst)))
+            {
+                return BadRequest(ModelState);
+            }
             //Requst(DTO) to Domin model
             var walk = new Models.Domain.Walk()
             {
@@ -129,5 +142,77 @@ namespace NZWalks.Api.Controllers
 
             return Ok(walkDTO);
         }
+
+        #region private mothed
+        private async Task<bool> ValidateAddRegionAsync(Models.DTO.AddWalkRequst addWalkRequst)
+        {
+            if(addWalkRequst== null)
+            {
+                ModelState.AddModelError(nameof(addWalkRequst), $"Add Walk data is Requst");
+                return false;
+            }
+            if (string.IsNullOrEmpty(addWalkRequst.Name))
+            {
+                ModelState.AddModelError(nameof(addWalkRequst.Name), $"{nameof(addWalkRequst.Name)}cannot be null or Empty or white space.");
+               
+            }
+            if (addWalkRequst.Length <= 0)
+            {
+                ModelState.AddModelError(nameof(addWalkRequst.Length),
+                                      $"{nameof(addWalkRequst.Length)} cannot be less than or equal to zero");
+            }
+            if(await _region.GetAsyc(addWalkRequst.RegionId) == null)
+            {
+                ModelState.AddModelError(nameof(addWalkRequst.RegionId),
+                                      $"{nameof(addWalkRequst.RegionId)} Is Invalid");
+            }
+            if (await _wallDifficultyRepository.GetAsync(addWalkRequst.WaikDifficultyId) == null)
+            {
+                ModelState.AddModelError(nameof(addWalkRequst.WaikDifficultyId),
+                                      $"{nameof(addWalkRequst.WaikDifficultyId)} Is Invalid");
+            }
+            if (ModelState.ErrorCount > 0)
+            {
+                return false;
+            }
+            return true;
+        }
+
+
+
+        private async Task<bool> ValidateUpdateWalksAsync(Models.DTO.UpdateWalkRequst updateWalkRequst )
+        {
+            if (updateWalkRequst == null)
+            {
+                ModelState.AddModelError(nameof(updateWalkRequst), $"Add Walk data is Requst");
+                return false;
+            }
+            if (string.IsNullOrEmpty(updateWalkRequst.Name))
+            {
+                ModelState.AddModelError(nameof(updateWalkRequst.Name), $"{nameof(updateWalkRequst.Name)}cannot be null or Empty or white space.");
+
+            }
+            if (updateWalkRequst.Length <= 0)
+            {
+                ModelState.AddModelError(nameof(updateWalkRequst.Length),
+                                      $"{nameof(updateWalkRequst.Length)} cannot be less than or equal to zero");
+            }
+            if (await _region.GetAsyc(updateWalkRequst.RegionId) == null)
+            {
+                ModelState.AddModelError(nameof(updateWalkRequst.RegionId),
+                                      $"{nameof(updateWalkRequst.RegionId)} Is Invalid");
+            }
+            if (await _wallDifficultyRepository.GetAsync(updateWalkRequst.WaikDifficultyId) == null)
+            {
+                ModelState.AddModelError(nameof(updateWalkRequst.WaikDifficultyId),
+                                      $"{nameof(updateWalkRequst.WaikDifficultyId)} Is Invalid");
+            }
+            if (ModelState.ErrorCount > 0)
+            {
+                return false;
+            }
+            return true;
+        }
+        #endregion
     }
 }

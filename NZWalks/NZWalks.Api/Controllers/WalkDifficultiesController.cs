@@ -71,6 +71,10 @@ namespace NZWalks.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> AddWalkDifficultyAsync(Models.DTO.AddWalkDifficultyRequst addWalkDifficultyRequst)
         {
+            if(!ValidateAddWalkDifficultyAsync(addWalkDifficultyRequst))
+            {
+                return BadRequest(ModelState);
+            }
             //Requst(DTO) to Domin model
             var walkDifficulty = new Models.Domain.WalkDifficulty()
             {
@@ -95,6 +99,12 @@ namespace NZWalks.Api.Controllers
         [Route("{id:guid}")]
         public async Task<IActionResult> UpdateWalkDifficultyAsync([FromRoute] Guid id, [FromBody] UpdateWalkDifficultyRequst updateWalkDifficultyRequst)
         {
+
+            if (!ValidateUpdateWalkDifficultyAsync(updateWalkDifficultyRequst))
+            {
+                return BadRequest(ModelState);
+            }
+
             //Requst(DTO) to Domin model
             var walkDifficulty = new Models.Domain.WalkDifficulty()
             {
@@ -114,5 +124,54 @@ namespace NZWalks.Api.Controllers
 
             return Ok(walkDifficultyDTO);
         }
+
+        #region private Mothed
+        private bool ValidateAddWalkDifficultyAsync(Models.DTO.AddWalkDifficultyRequst addWalkDifficultyRequst)
+        {
+            if (addWalkDifficultyRequst == null)
+            {
+                ModelState.AddModelError(nameof(addWalkDifficultyRequst),
+                                         $"Add WalkDifficulty Data Is Required");
+                return false;
+            }
+            if (string.IsNullOrEmpty(addWalkDifficultyRequst.Code))
+            {
+
+                ModelState.AddModelError(nameof(addWalkDifficultyRequst.Code),
+                                      $"{nameof(addWalkDifficultyRequst.Code)} cannot be null or Empty or white space.");
+
+            }
+
+            if (ModelState.ErrorCount > 0)
+            {
+                return false;
+            }
+            return true;
+        }
+
+
+        private bool ValidateUpdateWalkDifficultyAsync(Models.DTO.UpdateWalkDifficultyRequst updateWalkDifficultyRequst)
+        {
+            if (updateWalkDifficultyRequst == null)
+            {
+                ModelState.AddModelError(nameof(updateWalkDifficultyRequst),
+                                         $"Add WalkDifficulty Data Is Required");
+                return false;
+            }
+            if (string.IsNullOrEmpty(updateWalkDifficultyRequst.Code))
+            {
+
+                ModelState.AddModelError(nameof(updateWalkDifficultyRequst.Code),
+                                      $"{nameof(updateWalkDifficultyRequst.Code)} cannot be null or Empty or white space.");
+
+            }
+
+            if (ModelState.ErrorCount > 0)
+            {
+                return false;
+            }
+            return true;
+        }
+        #endregion
     }
 }
