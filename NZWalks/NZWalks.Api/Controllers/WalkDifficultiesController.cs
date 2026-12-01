@@ -71,10 +71,10 @@ namespace NZWalks.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> AddWalkDifficultyAsync(Models.DTO.AddWalkDifficultyRequst addWalkDifficultyRequst)
         {
-            if(!ValidateAddWalkDifficultyAsync(addWalkDifficultyRequst))
-            {
-                return BadRequest(ModelState);
-            }
+            //if(!ValidateAddWalkDifficultyAsync(addWalkDifficultyRequst))
+            //{
+            //    return BadRequest(ModelState);
+            //}
             //Requst(DTO) to Domin model
             var walkDifficulty = new Models.Domain.WalkDifficulty()
             {
@@ -100,10 +100,10 @@ namespace NZWalks.Api.Controllers
         public async Task<IActionResult> UpdateWalkDifficultyAsync([FromRoute] Guid id, [FromBody] UpdateWalkDifficultyRequst updateWalkDifficultyRequst)
         {
 
-            if (!ValidateUpdateWalkDifficultyAsync(updateWalkDifficultyRequst))
-            {
-                return BadRequest(ModelState);
-            }
+            //if (!ValidateUpdateWalkDifficultyAsync(updateWalkDifficultyRequst))
+            //{
+            //    return BadRequest(ModelState);
+            //}
 
             //Requst(DTO) to Domin model
             var walkDifficulty = new Models.Domain.WalkDifficulty()

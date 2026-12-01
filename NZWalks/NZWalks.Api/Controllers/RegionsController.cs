@@ -66,10 +66,10 @@ namespace NZWalks.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> AddRegionAsync(Models.DTO.AddRegionRequst addRegionRequst)
         {
-            if(!ValidateAddRegionAsync(addRegionRequst))
-            {
-                return BadRequest(ModelState);
-            }
+            //if(!ValidateAddRegionAsync(addRegionRequst))
+            //{
+            //    return BadRequest(ModelState);
+            //}
 
             //Requst(DTO) to Domin model
             var region = new Models.Domain.Region()
@@ -130,10 +130,10 @@ namespace NZWalks.Api.Controllers
         [Route("{id:guid}")]
         public async Task<IActionResult> UpdateRegionAsync([FromRoute] Guid id, [FromBody] UpdateRegionRequst updateRegionRequst)
         {
-            if(!ValidateUpdateRegionAsync(updateRegionRequst))
-            {
-                return BadRequest(ModelState);
-            }
+            //if(!ValidateUpdateRegionAsync(updateRegionRequst))
+            //{
+            //    return BadRequest(ModelState);
+            //}
 
 
             //Requst(DTO) to Domin model

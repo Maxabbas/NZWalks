@@ -1,5 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using FluentValidation;
+using FluentValidation.AspNetCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using NZWalks.Api.Data;
 using NZWalks.Api.Profiles;
 using NZWalks.Api.Repositories;
@@ -9,6 +12,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer(); // ضروري
 builder.Services.AddSwaggerGen();           // مولد Swagger
+
+
+// ✅ الطريقة الجديدة (بدل AddFluentValidation القديمة)
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddFluentValidationClientsideAdapters();
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+
 
 builder.Services.AddDbContext<NZWalksDbContext>(options =>
 {

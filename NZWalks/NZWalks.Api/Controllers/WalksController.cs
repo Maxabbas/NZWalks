@@ -53,7 +53,7 @@ namespace NZWalks.Api.Controllers
         [HttpPost]
         public async Task<IActionResult> AddWalksAsync(Models.DTO.AddWalkRequst addWalkRequst)
         {
-            if(!(await ValidateAddRegionAsync(addWalkRequst)))
+            if (!(await ValidateAddRegionAsync(addWalkRequst)))
             {
                 return BadRequest(ModelState);
             }
@@ -146,22 +146,22 @@ namespace NZWalks.Api.Controllers
         #region private mothed
         private async Task<bool> ValidateAddRegionAsync(Models.DTO.AddWalkRequst addWalkRequst)
         {
-            if(addWalkRequst== null)
-            {
-                ModelState.AddModelError(nameof(addWalkRequst), $"Add Walk data is Requst");
-                return false;
-            }
-            if (string.IsNullOrEmpty(addWalkRequst.Name))
-            {
-                ModelState.AddModelError(nameof(addWalkRequst.Name), $"{nameof(addWalkRequst.Name)}cannot be null or Empty or white space.");
-               
-            }
-            if (addWalkRequst.Length <= 0)
-            {
-                ModelState.AddModelError(nameof(addWalkRequst.Length),
-                                      $"{nameof(addWalkRequst.Length)} cannot be less than or equal to zero");
-            }
-            if(await _region.GetAsyc(addWalkRequst.RegionId) == null)
+            //if(addWalkRequst== null)
+            //{
+            //    ModelState.AddModelError(nameof(addWalkRequst), $"Add Walk data is Requst");
+            //    return false;
+            //}
+            //if (string.IsNullOrEmpty(addWalkRequst.Name))
+            //{
+            //    ModelState.AddModelError(nameof(addWalkRequst.Name), $"{nameof(addWalkRequst.Name)}cannot be null or Empty or white space.");
+
+            //}
+            //if (addWalkRequst.Length <= 0)
+            //{
+            //    ModelState.AddModelError(nameof(addWalkRequst.Length),
+            //                          $"{nameof(addWalkRequst.Length)} cannot be less than or equal to zero");
+            //}
+            if (await _region.GetAsyc(addWalkRequst.RegionId) == null)
             {
                 ModelState.AddModelError(nameof(addWalkRequst.RegionId),
                                       $"{nameof(addWalkRequst.RegionId)} Is Invalid");
@@ -182,21 +182,21 @@ namespace NZWalks.Api.Controllers
 
         private async Task<bool> ValidateUpdateWalksAsync(Models.DTO.UpdateWalkRequst updateWalkRequst )
         {
-            if (updateWalkRequst == null)
-            {
-                ModelState.AddModelError(nameof(updateWalkRequst), $"Add Walk data is Requst");
-                return false;
-            }
-            if (string.IsNullOrEmpty(updateWalkRequst.Name))
-            {
-                ModelState.AddModelError(nameof(updateWalkRequst.Name), $"{nameof(updateWalkRequst.Name)}cannot be null or Empty or white space.");
+            //if (updateWalkRequst == null)
+            //{
+            //    ModelState.AddModelError(nameof(updateWalkRequst), $"Add Walk data is Requst");
+            //    return false;
+            //}
+            //if (string.IsNullOrEmpty(updateWalkRequst.Name))
+            //{
+            //    ModelState.AddModelError(nameof(updateWalkRequst.Name), $"{nameof(updateWalkRequst.Name)}cannot be null or Empty or white space.");
 
-            }
-            if (updateWalkRequst.Length <= 0)
-            {
-                ModelState.AddModelError(nameof(updateWalkRequst.Length),
-                                      $"{nameof(updateWalkRequst.Length)} cannot be less than or equal to zero");
-            }
+            //}
+            //if (updateWalkRequst.Length <= 0)
+            //{
+            //    ModelState.AddModelError(nameof(updateWalkRequst.Length),
+            //                          $"{nameof(updateWalkRequst.Length)} cannot be less than or equal to zero");
+            //}
             if (await _region.GetAsyc(updateWalkRequst.RegionId) == null)
             {
                 ModelState.AddModelError(nameof(updateWalkRequst.RegionId),
